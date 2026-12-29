@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#201b42">
+  <title>Pipgrove 16 — Open-source pixel font</title>
+  <meta name="description" content="Try and download Pipgrove 16, an MIT-licensed pixel font with 378 characters for games, websites and more.">
+  <link rel="icon" href="assets/heart.svg">
+  <link rel="preload" href="fonts/Pipgrove16-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <span class="lives" aria-hidden="true">♥♥♡</span>
+      <a href="#tester">Try it</a>
+      <a href="#characters">Glyphs</a>
+      <a href="https://github.com/kevintngo/pipgrove">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="hero">
+      <h1>Pipgrove 16</h1>
+      <a class="download" href="Pipgrove16.zip" download>
+        <span aria-hidden="true">↓</span> Download font
+      </a>
+    </div>
+  </header>
+  <main>
+    <section id="tester">
+      <div class="row">
+        <h2><label for="sample">Try it out</label></h2>
+        <div class="controls">
+          <input id="size" type="range" min="16" max="128" step="16" value="64" aria-label="Font size in pixels">
+          <output for="size" id="pixels">64 px</output>
+          <button id="invert" aria-label="Dark background" aria-pressed="false" title="Switch background">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg>
+          </button>
+          <button id="reset" aria-label="Reset preview" title="Reset preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+        </div>
+      </div>
+      <textarea id="sample" spellcheck="false" maxlength="800" rows="2" placeholder="Type something…">The quick brown fox jumps over the lazy dog.</textarea>
+      <div class="hints">
+        <span id="hint" role="status">Type above to preview your text.</span>
+        <span>TTF · WOFF2 · BMFont</span>
+      </div>
+    </section>
+    <section id="characters">
+      <div class="row">
+        <h2>Character map</h2>
+        <select id="group" aria-label="Character group">
+          <option>Basic Latin</option>
+          <option>Accented &amp; extended</option>
+          <option>Symbols</option>
+          <option>All characters</option>
+        </select>
+      </div>
+      <p id="message" role="status">Select a character to copy it.</p>
+      <div id="map"></div>
+    </section>
+  </main>
+  <footer>
+    <div><span>Pipgrove 16 by <a href="https://github.com/kevintngo">Kevin Ngo</a></span>
+    <a href="https://github.com/kevintngo/pipgrove/blob/main/LICENSE">MIT License</a></div>
+  </footer>
+</body>
+</html>
