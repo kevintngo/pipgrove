@@ -4,6 +4,10 @@ const invert = document.querySelector("#invert");
 const hint = document.querySelector("#hint");
 const message = document.querySelector("#message");
 const group = document.querySelector("#group");
+const groups = document.querySelector("#groups");
+const options = [...groups.children];
+let selected = 0;
+let active = 0;
 const map = document.querySelector("#map");
 const instruction = hint.textContent;
 const copyHint = message.textContent;
@@ -36,7 +40,7 @@ function showGroup() {
     char => char.codePointAt(0) >= 128 && !/\p{Letter}/u.test(char),
     () => true
   ];
-  const visible = [...characters].filter(filters[group.selectedIndex]);
+  const visible = [...characters].filter(filters[selected]);
   message.textContent = copyHint;
   map.replaceChildren(...visible.map(char => {
     const button = document.createElement("button");
@@ -64,7 +68,70 @@ invert.addEventListener("click", () => {
   invert.setAttribute("aria-pressed", sample.classList.toggle("dark"));
 });
 document.querySelector("#reset").addEventListener("click", reset);
-group.addEventListener("change", showGroup);
+function highlight(index) {
+  options[active].classList.remove("active");
+  active = (index + options.length) % options.length;
+  options[active].classList.add("active");
+  group.setAttribute("aria-activedescendant", options[active].id);
+  options[active].scrollIntoView({ block: "nearest" });
+}
+
+function openGroup() {
+  const { top, bottom } = group.getBoundingClientRect();
+  groups.hidden = false;
+  const below = window.innerHeight - bottom;
+  groups.classList.toggle("above", below < groups.offsetHeight + 16 && top > below);
+  group.setAttribute("aria-expanded", "true");
+  highlight(selected);
+}
+
+function closeGroup() {
+  groups.hidden = true;
+  group.setAttribute("aria-expanded", "false");
+  group.removeAttribute("aria-activedescendant");
+}
+
+function choose(index) {
+  options[selected].setAttribute("aria-selected", "false");
+  selected = index;
+  options[selected].setAttribute("aria-selected", "true");
+  document.querySelector("#selection").textContent = options[selected].textContent;
+  closeGroup();
+  group.focus({ preventScroll: true });
+  showGroup();
+}
+
+group.addEventListener("click", () => groups.hidden ? openGroup() : closeGroup());
+group.addEventListener("keydown", event => {
+  const { key } = event;
+  if (key === "Tab") return closeGroup();
+  if (key === "Escape") return closeGroup();
+  if (event.ctrlKey || event.altKey || event.metaKey) return;
+  if (key === "Enter" || key === " ") {
+    event.preventDefault();
+    return groups.hidden ? openGroup() : choose(active);
+  }
+  const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: options.length - 1 };
+  const index = moves[key] ?? options.findIndex(option =>
+    key.length === 1 && option.textContent.toLowerCase().startsWith(key.toLowerCase())
+  );
+  if (!(key in moves) && index < 0) return;
+  event.preventDefault();
+  if (groups.hidden) {
+    openGroup();
+    if (key.startsWith("Arrow")) return;
+  }
+  highlight(index);
+});
+
+options.forEach((option, index) => {
+  option.addEventListener("pointerenter", () => highlight(index));
+  option.addEventListener("click", () => choose(index));
+});
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest(".picker")) closeGroup();
+});
+
 size.addEventListener("input", preview);
 sample.addEventListener("input", preview);
 window.addEventListener("resize", preview);

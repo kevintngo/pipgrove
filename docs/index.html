@@ -23,8 +23,8 @@
   <meta name="twitter:image:alt" content="Pipgrove 16 in cream pixel lettering above a twilight forest, with three red hearts and the words “Open-source pixel font”.">
   <link rel="icon" href="assets/heart.svg">
   <link rel="preload" href="fonts/Pipgrove16-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <header>
@@ -65,12 +65,19 @@
     <section id="characters">
       <div class="row">
         <h2>Character map</h2>
-        <select id="group" aria-label="Character group">
-          <option>Basic Latin</option>
-          <option>Accented &amp; extended</option>
-          <option>Symbols</option>
-          <option>All characters</option>
-        </select>
+        <div class="picker">
+          <button id="group" role="combobox" aria-label="Character group" aria-expanded="false"
+                  aria-controls="groups" aria-haspopup="listbox">
+            <span id="selection">Basic Latin</span>
+            <span class="caret" aria-hidden="true"></span>
+          </button>
+          <ul id="groups" role="listbox" aria-label="Character group" hidden>
+            <li id="latin" role="option" aria-selected="true">Basic Latin</li>
+            <li id="extended" role="option" aria-selected="false">Accented &amp; extended</li>
+            <li id="symbols" role="option" aria-selected="false">Symbols</li>
+            <li id="all" role="option" aria-selected="false">All characters</li>
+          </ul>
+        </div>
       </div>
       <p id="message" role="status">Select a character to copy it.</p>
       <div id="map"></div>
